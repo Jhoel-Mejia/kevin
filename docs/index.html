@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeleSim · Simulador Erlang-B</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css">
+<style>html,body,#root{height:100%;margin:0}.load{padding:12vh 8%;font:17px/1.6 system-ui;color:#123a58}progress{accent-color:#007e75;width:260px}</style>
+</head>
+<body>
+<div id="root"><div class="load"><h1>TeleSim</h1><progress></progress><p>Preparando Python en el navegador. La primera carga puede tardar unos minutos.</p></div></div>
+<script type="module">
+const root=document.getElementById("root");
+try{
+ const files=await (await fetch("./python.json")).json();
+ const {mount}=await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js");
+ mount({entrypoint:"app.py",files,requirements:["plotly","scipy","xlsxwriter"]},root);
+}catch(e){root.textContent="No se pudo iniciar TeleSim. Comprueba tu conexión y vuelve a cargar. "+String(e)}
+</script></body></html>
