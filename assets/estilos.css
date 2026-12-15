@@ -1,0 +1,22 @@
+header[data-testid=stHeader]{display:none}
+.stMainBlockContainer{max-width:1360px;padding:24px 4.3% 60px}
+.brand{font-size:26px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:11px}
+.brand svg{width:39px}.brand span{font-size:13px;letter-spacing:.05px;color:#536b81;font-weight:500;border-left:1px solid #cfdce6;padding-left:14px}
+[data-testid=stVerticalBlockBorderWrapper], [data-testid=stLayoutWrapper] > div[style*="border: 1px"]{background:white;border-radius:16px}
+[data-testid=stMetric]{background:white;border:1px solid #dce6ed;border-radius:14px;padding:14px 17px;min-height:110px}
+[data-testid=stMetricValue]{font-size:28px;font-weight:650;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+[data-testid=stMetricLabel] p{color:#4b637b;font-weight:500}
+[data-baseweb=tab-list]{gap:24px;border-bottom:1px solid #dce6ed}
+[data-baseweb=tab] p{font-weight:600;font-size:15px}
+h1{font-size:30px!important;letter-spacing:-1.2px;padding:10px 0!important} h2{font-size:23px!important}
+h3{font-size:18px!important;letter-spacing:-.4px;padding:5px 0!important}
+[data-testid=stForm]{background:#fff}
+div[data-testid=stButton] button,button[kind=primaryFormSubmit]{border-radius:9px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:9px;margin-bottom:12px}
+.channel{background:white;padding:12px;border:1px solid #dce6ed;border-radius:12px;color:#047565;font-size:13px}
+.channel.busy{background:#e9f1ff;color:#2154a6;border-color:#c4d9f7}
+.channel b{display:block;font-size:14px;color:#12334b;margin-bottom:5px}
+.channel small{display:block;font-size:12px}
+.summary{background:#103651;color:white;border-radius:14px;padding:16px 21px;font-size:15px}
+.summary b{color:#7eebd6}
+@media(max-width:650px){.brand span{display:none}[data-baseweb=tab-list]{gap:12px}[data-baseweb=tab] p{font-size:13px}.stMainBlockContainer{padding-top:16px}}
