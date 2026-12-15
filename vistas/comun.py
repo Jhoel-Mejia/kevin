@@ -16,7 +16,7 @@ def grafica(fig, clave):
         key=clave,
         config={
             "displaylogo": False,
-            "displayModeBar": True,
+            "displayModeBar": "hover",
             "toImageButtonOptions": {
                 "format": "png",
                 "filename": "TeleSim-" + clave,

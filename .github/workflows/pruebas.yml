@@ -1,0 +1,61 @@
+name: Pruebas de TeleSim
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.py'
+      - 'requirements*.txt'
+      - '.github/workflows/pruebas.yml'
+      - 'iniciar.*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  laboratorio:
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+      STREAMLIT_SERVER_HEADLESS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Comprobar iniciador y servidor local
+        shell: python
+        run: |
+          import os, subprocess, time, urllib.request
+          from pathlib import Path
+          windows = os.name == "nt"
+          comando = ["cmd","/c","iniciar.bat"] if windows else ["bash","iniciar.sh"]
+          if windows:
+              subprocess.check_call(["python","-m","venv",".venv"])
+          proceso = subprocess.Popen(comando, stdin=subprocess.DEVNULL)
+          try:
+              for intento in range(240):
+                  if proceso.poll() is not None:
+                      raise SystemExit("El iniciador se detuvo")
+                  try:
+                      with urllib.request.urlopen("http://127.0.0.1:8501/_stcore/health",timeout=2) as respuesta:
+                          if respuesta.read() == b"ok":
+                              print("Servidor operativo")
+                              break
+                  except OSError:
+                      time.sleep(1)
+              else:
+                  raise SystemExit("No se inició el servidor")
+          finally:
+              if windows:
+                  subprocess.run(["taskkill","/PID",str(proceso.pid),"/T","/F"])
+              else:
+                  proceso.terminate()
+          python = str(Path(".venv")/("Scripts/python.exe" if windows else "bin/python"))
+          subprocess.check_call([python,"-m","pip","install","-r","requirements-dev.txt"])
+          subprocess.check_call([python,"-m","pytest","-q"])

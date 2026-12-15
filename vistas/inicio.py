@@ -21,14 +21,14 @@ def formulario(c):
             "Tasa de llegada · λ",
             0.0,
             value=float(c.tasa / f),
-            format="%.5f",
+            format="%.3f",
             key="t" + llave,
         )
         h = st.number_input(
             "Duración media · H",
             0.0,
             value=float(c.duracion / g),
-            format="%.5f",
+            format="%.3f",
             key="h" + llave,
         )
         a, b = st.columns(2)
@@ -39,7 +39,7 @@ def formulario(c):
             100.0,
             float(c.objetivo),
             step=0.1,
-            format="%.4f",
+            format="%.3f",
             key="p" + llave,
         )
         if st.button("Aplicar parámetros", type="primary", width="stretch"):

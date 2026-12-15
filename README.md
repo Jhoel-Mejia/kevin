@@ -33,3 +33,8 @@ python control.py
 ```
 
 Los experimentos escriben en resultados/experimentos. El primero compara 10H y 20H con las mismas semillas, 30 réplicas de 100.000 intentos por escenario. El segundo repite saturación con 100 semillas nuevas. La interfaz limita las réplicas a 50 por ejecución para moderar el costo en la nube. Los diagnósticos son orientativos. La variabilidad del muestreo puede excluir el valor teórico de un intervalo individual.
+
+## Versión pública
+[Ejecutar TeleSim en GitHub Pages](https://jhoel-mejia.github.io/kevin/). Esta edición carga Stlite, el intérprete de Python en el navegador y las dependencias por internet. La primera carga puede tardar. Para regenerar el paquete de la web después de cambiar los módulos, ejecutar `python herramientas/publicar_web.py`. Los datos de los experimentos académicos y los documentos personales no se incluyen en el despliegue.
+
+Para regenerar los PNG tras ejecutar ambos lotes instala matplotlib y utiliza `python -m herramientas.figuras`. Las figuras se escriben en resultados/graficas y los diagramas en documentacion/diagramas.

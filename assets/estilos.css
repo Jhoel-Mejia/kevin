@@ -20,3 +20,4 @@ div[data-testid=stButton] button,button[kind=primaryFormSubmit]{border-radius:9p
 .summary{background:#103651;color:white;border-radius:14px;padding:16px 21px;font-size:15px}
 .summary b{color:#7eebd6}
 @media(max-width:650px){.brand span{display:none}[data-baseweb=tab-list]{gap:12px}[data-baseweb=tab] p{font-size:13px}.stMainBlockContainer{padding-top:16px}}
+[data-testid=stVerticalBlock][style*="border: 1px"]{background:#fff;border-radius:14px!important;border-color:#dce6ed!important}
